@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>저절로 암기되는 어휘특강 | 이병훈클래스룸 × Olivia Lee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b2a4a;
+    --paper:#fbfaf6;
+    --hl:#ffe34d;
+    --redpen:#e2483d;
+    --muted:#5d6a85;
+    --line:#d9d7cd;
+    --serif:'Noto Serif KR','Source Serif 4',serif;
+    --sans:'Noto Sans KR',sans-serif;
+    --eng:'Source Serif 4',serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink);line-height:1.7}
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  /* top bar */
+  .topbar{border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:50}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .brand{font-family:var(--serif);font-weight:700;font-size:15px;letter-spacing:.02em}
+  .brand small{color:var(--muted);font-weight:400;margin-left:8px;font-size:12px}
+  .topbar a.cta-s{background:var(--ink);color:#fff;text-decoration:none;font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px}
+  .topbar a.cta-s:hover{background:#0f1c38}
+
+  /* hero */
+  .hero{padding:72px 0 56px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--redpen);text-transform:uppercase;margin-bottom:18px}
+  .dict-entry{font-family:var(--eng);font-size:clamp(40px,8vw,76px);font-weight:600;letter-spacing:.01em;line-height:1.05}
+  .dict-entry .root{position:relative;background:linear-gradient(transparent 55%, var(--hl) 55%, var(--hl) 92%, transparent 92%)}
+  .dict-entry .dot{color:var(--redpen);font-weight:400}
+  .pron{font-family:var(--eng);font-style:italic;color:var(--muted);font-size:17px;margin-top:8px}
+  .pron b{color:var(--redpen);font-style:normal}
+  .hero h1{font-family:var(--serif);font-size:clamp(24px,4.4vw,36px);font-weight:900;margin-top:34px;line-height:1.4}
+  .hero h1 mark{background:linear-gradient(transparent 60%, var(--hl) 60%);padding:0 2px}
+  .hero p.sub{margin-top:14px;color:var(--muted);font-size:16px;max-width:560px}
+  .hero .cta-row{margin-top:32px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;font-size:15px;padding:14px 28px;border-radius:999px;transition:transform .15s ease}
+  .btn:focus-visible{outline:3px solid var(--redpen);outline-offset:2px}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{border:1.5px solid var(--ink);color:var(--ink)}
+  .btn-ghost:hover{background:#f0eee6}
+  .deadline-chip{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:14px;font-weight:700;color:var(--redpen);border:1.5px dashed var(--redpen);border-radius:8px;padding:8px 14px;background:#fff}
+
+  /* section base */
+  section{padding:64px 0}
+  .sec-label{font-family:var(--eng);font-style:italic;color:var(--redpen);font-size:15px;margin-bottom:8px}
+  h2{font-family:var(--serif);font-weight:900;font-size:clamp(22px,3.6vw,30px);margin-bottom:28px;line-height:1.4}
+
+  /* courses */
+  .courses{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:720px){.courses{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px 28px;display:flex;flex-direction:column}
+  .card .tag{font-size:12px;font-weight:700;letter-spacing:.1em;color:#fff;background:var(--ink);border-radius:4px;padding:4px 10px;align-self:flex-start}
+  .card h3{font-family:var(--serif);font-size:21px;font-weight:700;margin:16px 0 4px}
+  .card .meta{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+  .card ul{list-style:none;margin:0 0 20px;flex:1}
+  .card ul li{padding-left:22px;position:relative;font-size:14.5px;margin-bottom:10px}
+  .card ul li::before{content:"✓";position:absolute;left:0;color:var(--redpen);font-weight:700}
+  .price{font-family:var(--eng);font-size:26px;font-weight:600}
+  .price span{font-size:14px;font-family:var(--sans);color:var(--muted);font-weight:400}
+  .preview-link{margin-top:14px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--hl)}
+  .preview-link:hover{background:var(--hl)}
+  .bundle{margin-top:20px;background:var(--ink);color:#fff;border-radius:14px;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .bundle .b-left b{font-family:var(--serif);font-size:19px;display:block;margin-bottom:2px}
+  .bundle .b-left span{font-size:14px;color:#c6cfe2}
+  .bundle .b-price{font-family:var(--eng);font-size:30px}
+  .bundle .b-price s{font-size:16px;color:#8b98b5;margin-right:10px}
+  .bundle .save{background:var(--hl);color:var(--ink);font-size:12px;font-weight:700;border-radius:4px;padding:3px 8px;margin-left:10px;vertical-align:middle}
+
+  /* word test */
+  .wordtest{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .wordtest .lead{color:var(--muted);max-width:620px;margin-bottom:30px}
+  .word-grid{display:flex;flex-wrap:wrap;gap:10px}
+  .word-chip{font-family:var(--eng);font-size:16px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 18px;transition:all .15s ease;cursor:default}
+  .word-chip:hover{background:var(--hl);border-color:var(--hl);transform:rotate(-1.5deg)}
+  .wordtest .note{margin-top:24px;font-size:14px;color:var(--redpen);font-weight:700}
+
+  /* how to apply */
+  .steps{counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media(max-width:720px){.steps{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px 24px}
+  .step::before{counter-increment:step;content:counter(step);font-family:var(--eng);font-size:30px;font-weight:600;color:var(--redpen);display:block;margin-bottom:10px}
+  .step b{font-family:var(--serif);font-size:16.5px;display:block;margin-bottom:8px}
+  .step p{font-size:14px;color:var(--muted)}
+  .pay-box{margin-top:24px;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:26px 28px}
+  .pay-box dl{display:grid;grid-template-columns:110px 1fr;row-gap:10px;font-size:15px}
+  .pay-box dt{font-weight:700;color:var(--muted)}
+  .pay-box dd{font-weight:500}
+  .pay-box dd b{background:linear-gradient(transparent 60%, var(--hl) 60%)}
+  .pay-warn{margin-top:16px;font-size:14px;color:var(--redpen);font-weight:700}
+
+  /* final cta */
+  .final{background:var(--ink);color:#fff;text-align:center;padding:80px 0}
+  .final .dict-entry{color:#fff;font-size:clamp(30px,6vw,52px)}
+  .final .dict-entry .root{background:linear-gradient(transparent 55%, rgba(255,227,77,.35) 55%, rgba(255,227,77,.35) 92%, transparent 92%)}
+  .final p{color:#c6cfe2;margin:16px auto 32px;max-width:480px}
+  .final .btn-primary{background:var(--hl);color:var(--ink);font-size:17px;padding:16px 40px}
+  .final .fine{margin-top:20px;font-size:13px;color:#8b98b5}
+
+  footer{padding:32px 0;font-size:12.5px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="wrap">
+    <div class="brand">이병훈클래스룸 <small>× 리뉴어학원 Olivia Lee</small></div>
+    <a class="cta-s" href="https://forms.gle/bd9GLUXmND12wtAF9" target="_blank" rel="noopener">신청하기</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Olivia Lee 원장 어휘특강 · 7/9 – 7/15 신청</div>
+    <div class="dict-entry" aria-label="vocabulary">
+      vo<span class="dot">·</span><span class="root">cab</span><span class="dot">·</span>u<span class="dot">·</span>lar<span class="dot">·</span>y
+    </div>
+    <div class="pron">/voʊˈkæbjəˌleri/ — 어원 <b>vocare</b> "부르다" → 외우지 않아도, 뜻이 저절로 불려 나온다</div>
+    <h1>고등내신, 이제 문법싸움이 아니라 <mark>어휘싸움</mark>입니다</h1>
+    <p class="sub">어원·어근·어미 분석으로 단어의 뜻을 유추하는 힘을 길러주는, 저절로 암기되는 어휘특강. 수능 2000부터 TEPS 수준 심화어휘까지 10강씩 완성합니다.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://forms.gle/bd9GLUXmND12wtAF9" target="_blank" rel="noopener">수강 신청하기</a>
+    </div>
+    <div class="deadline-chip">⏰ 신청 기한 : 7월 9일(목) ~ 7월 15일(수)</div>
+  </div>
+</header>
+
+<section id="courses">
+  <div class="wrap">
+    <div class="sec-label">Courses</div>
+    <h2>두 개의 강좌, 하나의 목표 — 저절로 암기</h2>
+    <div class="courses">
+      <div class="card">
+        <span class="tag">강좌 1</span>
+        <h3>고등 기본 보카</h3>
+        <div class="meta">50분 수업 × 10강 · 수능 2000 수준 · 교재 PDF 무료 제공</div>
+        <ul>
+          <li>어원·어근·어미 분석을 통한 <b>의미 유추법</b> 대방출</li>
+          <li>유의어 · 반의어 · 혼동어휘 대방출</li>
+          <li>빈출어휘와 연관된 수능지문 구문해석</li>
+        </ul>
+        <div class="price">₩50,000</div>
+        <a class="preview-link" href="https://www.youtube.com/watch?v=qnjyqds2rj8" target="_blank" rel="noopener">▶ 10분 맛보기 강의 보기</a>
+      </div>
+      <div class="card">
+        <span class="tag">강좌 2</span>
+        <h3>고등 심화 보카</h3>
+        <div class="meta">50분 수업 × 10강 · 고3 수능어휘 + TEPS voca · 교재 PDF 무료 제공</div>
+        <ul>
+          <li>일반 수능 어휘집에는 없는 <b>최상위권 내신 어휘</b> 완성</li>
+          <li>갓반고 · 외고 · 전사고 기출 수준의 난해어휘 정복</li>
+          <li>사전 없이 뜻을 유추하는 어원 분석 심화</li>
+        </ul>
+        <div class="price">₩50,000</div>
+        <a class="preview-link" href="https://www.youtube.com/watch?v=LL6owOhCCzU" target="_blank" rel="noopener">▶ 10분 맛보기 강의 보기</a>
+      </div>
+    </div>
+    <div class="bundle">
+      <div class="b-left">
+        <b>강좌 1 + 강좌 2 패키지</b>
+        <span>기본부터 심화까지 총 20강 완성 코스</span>
+      </div>
+      <div class="b-price"><s>₩100,000</s>₩80,000<span class="save">2만원 할인</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wordtest">
+  <div class="wrap">
+    <div class="sec-label">Self-check</div>
+    <h2>아래 단어를 사전 없이 이미 안다면,<br>이 특강은 안 들어도 됩니다</h2>
+    <p class="lead">실제 갓반고·외고·전사고 내신 기출에 등장한 어휘입니다. 일반 수능 어휘집으로는 접하기 어려운 수준의 단어들이 시험에 그대로 출제되고 있습니다.</p>
+    <div class="word-grid">
+      <span class="word-chip">capitulation</span>
+      <span class="word-chip">unequivocal</span>
+      <span class="word-chip">precipitate</span>
+      <span class="word-chip">ramification</span>
+      <span class="word-chip">contemptuous</span>
+      <span class="word-chip">belligerent</span>
+      <span class="word-chip">abhor</span>
+      <span class="word-chip">ambivalent</span>
+      <span class="word-chip">impeccable</span>
+      <span class="word-chip">ostentatious</span>
+      <span class="word-chip">exacerbate</span>
+      <span class="word-chip">mitigate</span>
+      <span class="word-chip">convoluted</span>
+      <span class="word-chip">unanimously</span>
+      <span class="word-chip">negligible</span>
+      <span class="word-chip">implausible</span>
+      <span class="word-chip">destitute</span>
+      <span class="word-chip">pervasive</span>
+    </div>
+    <div class="note">✎ 몇 개나 확신 있게 답할 수 있었나요? 헷갈렸다면, 지금이 시작할 때입니다.</div>
+  </div>
+</section>
+
+<section id="apply">
+  <div class="wrap">
+    <div class="sec-label">How to apply</div>
+    <h2>신청 방법 — "폼 제출 + 입금" 두 가지 모두 완료해야 합니다</h2>
+    <div class="steps">
+      <div class="step">
+        <b>신청 폼 제출</b>
+        <p>구글폼에서 강좌를 선택하고 이름·연락처를 정확히 입력해 제출합니다. (강의자료 발송용)</p>
+      </div>
+      <div class="step">
+        <b>수강료 입금</b>
+        <p>폼 제출 <u>후</u> 입금해 주세요. 입금만 하고 폼을 제출하지 않으면 확인(추적)이 불가합니다.</p>
+      </div>
+      <div class="step">
+        <b>신청 완료</b>
+        <p>폼 제출과 입금이 모두 확인되면 신청이 완료되며, 안내 문자가 발송됩니다.</p>
+      </div>
+    </div>
+    <div class="pay-box">
+      <dl>
+        <dt>결제 방법</dt><dd>계좌 입금만 가능</dd>
+        <dt>입금 계좌</dt><dd><b>우리은행 1005-004-425172</b> (주식회사 이병훈청담에듀컨시어지)</dd>
+        <dt>입금자명</dt><dd>이름 + 전화번호 끝 4자리 <span style="color:var(--muted)">(예: 홍길동5678)</span></dd>
+        <dt>교재</dt><dd>PDF로 무료 제공</dd>
+      </dl>
+      <div class="pay-warn">⚠ 반드시 폼 제출 → 입금 순서로 진행해 주세요!</div>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="dict-entry">
+      <span class="root">mem</span><span class="dot">·</span>o<span class="dot">·</span>rize
+    </div>
+    <p>외우는 게 아니라, 저절로 남게 하는 것. Olivia Lee 원장의 어휘특강에서 그 방법을 만나보세요.</p>
+    <a class="btn btn-primary" href="https://forms.gle/bd9GLUXmND12wtAF9" target="_blank" rel="noopener">지금 수강 신청하기 →</a>
+    <div class="fine">신청 기한 7/9 ~ 7/15 · 강좌1 5만원 · 강좌2 5만원 · 패키지 8만원</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    ⓒ 이병훈클래스룸 × 리뉴어학원 · 개인정보(성명, 휴대폰 번호)는 본인 확인 및 안내 목적으로만 수집·이용되며 동의 후 6개월간 보유 후 파기됩니다.
+  </div>
+</footer>
+
+</body>
+</html>
